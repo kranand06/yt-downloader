@@ -4,17 +4,9 @@ A lightweight Node.js CLI wrapper around `yt-dlp` and `ffmpeg` to download YouTu
 
 ## Prerequisites
 
-Make sure the following tools are installed on your system:
-
 - [Node.js](https://nodejs.org/) (v18 or later)
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp)
-- [ffmpeg](https://ffmpeg.org/)
 
-On macOS with Homebrew:
-
-```sh
-brew install node yt-dlp ffmpeg
-```
+`ffmpeg` (via `ffmpeg-static`) and the official `yt-dlp` binary are resolved/installed automatically.
 
 ## Installation
 
