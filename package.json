@@ -1,16 +1,38 @@
 {
   "name": "youtube-downloader",
   "version": "1.0.0",
-  "description": "",
+  "description": "A CLI tool to download YouTube videos as MP4 or extract audio as MP3 using yt-dlp",
   "main": "index.js",
   "bin": {
     "yt": "./index.js"
   },
+  "files": [
+    "index.js",
+    "README.md"
+  ],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kranand06/yt-downloader.git"
+  },
+  "homepage": "https://github.com/kranand06/yt-downloader#readme",
+  "bugs": {
+    "url": "https://github.com/kranand06/yt-downloader/issues"
+  },
+  "keywords": [
+    "youtube",
+    "yt-dlp",
+    "mp4",
+    "mp3",
+    "cli",
+    "downloader"
+  ],
+  "author": "Kumar Anand",
   "license": "ISC",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "type": "commonjs"
 }
