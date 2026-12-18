@@ -1,59 +1,38 @@
-const fs = require("fs");
-const path = require("path");
+const { resolveBinary } = require("./binaryHelper");
+
+const FFMPEG_TAG = "b6.1.1";
+
+const ASSET_MAP = {
+    "darwin:arm64": "ffmpeg-darwin-arm64",
+    "darwin:x64": "ffmpeg-darwin-x64",
+    "linux:x64": "ffmpeg-linux-x64",
+    "linux:arm64": "ffmpeg-linux-arm64",
+    "linux:arm": "ffmpeg-linux-arm",
+    "linux:ia32": "ffmpeg-linux-ia32",
+    "win32:x64": "ffmpeg-win32-x64"
+};
 
 /**
- * Checks if an executable exists on the system PATH.
- * @param {string} command
- * @returns {string | null}
+ * Resolves the ffmpeg binary path, downloading a static build if missing.
+ * @param {{ quiet?: boolean }} [options]
+ * @returns {Promise<string>}
  */
-function findOnPath(command) {
-    const pathEnv = process.env.PATH || "";
-    const dirs = pathEnv.split(path.delimiter).filter(Boolean);
-    const exts = process.platform === "win32" ? [".exe", ".cmd", ".bat", ""] : [""];
+function getFfmpegPath(options = {}) {
+    const key = `${process.platform}:${process.arch}`;
+    const assetName = ASSET_MAP[key];
+    const binName = process.platform === "win32" ? "ffmpeg.exe" : "ffmpeg";
+    const downloadUrl = assetName
+        ? `https://github.com/eugeneware/ffmpeg-static/releases/download/${FFMPEG_TAG}/${assetName}`
+        : "";
 
-    for (const dir of dirs) {
-        for (const ext of exts) {
-            const candidate = path.join(dir, `${command}${ext}`);
-            try {
-                fs.accessSync(candidate, fs.constants.X_OK);
-                return candidate;
-            } catch {
-                // Not found or not executable in this directory.
-            }
-        }
-    }
-
-    return null;
-}
-
-/**
- * Resolves the ffmpeg binary path, preferring the bundled ffmpeg-static binary
- * and falling back to a system-installed ffmpeg on PATH.
- * @returns {string}
- */
-function getFfmpegPath() {
-    let ffmpegStatic = null;
-    try {
-        ffmpegStatic = require("ffmpeg-static");
-    } catch {
-        // ffmpeg-static may not be installed yet or may be unavailable.
-    }
-
-    if (ffmpegStatic && fs.existsSync(ffmpegStatic)) {
-        return ffmpegStatic;
-    }
-
-    const systemFfmpeg = findOnPath("ffmpeg");
-    if (systemFfmpeg) {
-        return systemFfmpeg;
-    }
-
-    throw new Error(
-        "ffmpeg binary not found. Reinstall dependencies or install ffmpeg manually."
-    );
+    return resolveBinary({
+        command: "ffmpeg",
+        binName,
+        downloadUrl,
+        quiet: options.quiet
+    });
 }
 
 module.exports = {
-    findOnPath,
     getFfmpegPath
 };

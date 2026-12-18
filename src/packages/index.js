@@ -7,8 +7,10 @@ const { getYtDlpPath } = require("./ytDlp");
  * @returns {Promise<{ ytDlpPath: string, ffmpegPath: string }>}
  */
 async function ensurePackages(options = {}) {
-    const ffmpegPath = getFfmpegPath();
-    const ytDlpPath = await getYtDlpPath(options);
+    const [ytDlpPath, ffmpegPath] = await Promise.all([
+        getYtDlpPath(options),
+        getFfmpegPath(options)
+    ]);
     return { ytDlpPath, ffmpegPath };
 }
 

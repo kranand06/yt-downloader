@@ -6,7 +6,7 @@ A lightweight Node.js CLI wrapper around `yt-dlp` and `ffmpeg` to download YouTu
 
 - [Node.js](https://nodejs.org/) (v18 or later)
 
-`ffmpeg` (via `ffmpeg-static`) and the official `yt-dlp` binary are resolved/installed automatically.
+If `yt-dlp` or `ffmpeg` are not already on your `PATH`, they are downloaded automatically into `~/.yt-downloader/bin` on first run.
 
 ## Installation
 
