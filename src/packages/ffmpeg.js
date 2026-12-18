@@ -1,6 +1,5 @@
 const fs = require("fs");
 const path = require("path");
-const ffmpegStatic = require("ffmpeg-static");
 
 /**
  * Checks if an executable exists on the system PATH.
@@ -33,6 +32,13 @@ function findOnPath(command) {
  * @returns {string}
  */
 function getFfmpegPath() {
+    let ffmpegStatic = null;
+    try {
+        ffmpegStatic = require("ffmpeg-static");
+    } catch {
+        // ffmpeg-static may not be installed yet or may be unavailable.
+    }
+
     if (ffmpegStatic && fs.existsSync(ffmpegStatic)) {
         return ffmpegStatic;
     }
